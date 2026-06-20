@@ -1,0 +1,72 @@
+# ============================================================
+# 发票整理 — 固定配置（锁定，不随项目修改）
+# 此文件由工具包维护，包含 Excel 格式、PDF 提取规则、命名模板
+# ============================================================
+
+# ---- 文件命名模板 ----
+naming:
+  template: "{cat_no}-{date_short}-{category}-{route}-{passenger}-{item}-{total:.2f}元.pdf"
+
+# ---- PDF 提取正则 ----
+extraction_patterns:
+  invoice_no: '发\s*票\s*号\s*码\s*[：:]?\s*(\d{16,24})'
+  invoice_date: '开\s*票\s*日\s*期\s*[：:]?\s*(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日'
+  seller: '销(?:\s*售\s*方)?\s*名\s*称\s*[：:]?\s*(.+?公司)'
+  total: '（\s*小\s*写\s*）\s*[¥￥]\s*([\d.]+)'
+  issuer: '开\s*票\s*人\s*[：:]?\s*(\S+)'
+
+# ---- Excel 样式（方案D: 深蓝白金风）----
+excel_style:
+  font_name: "微软雅黑"
+  header_bg_color: "1E3A5F"
+  header_font_color: "FFFFFF"
+  total_bg_color: "D6E0EE"
+  freeze_panes: "A2"
+  accent_color: "C4A43E"
+
+# ---- Sheet 1「费用报销审批单」----
+sheet_approval:
+  title: "费用报销审批单"
+  columns:
+    - { field: "index",      header: "序号",         width: 6,  align: "center" }
+    - { field: "purpose",    header: "用途",         width: 22, align: "left" }
+    - { field: "amount",     header: "金额",         width: 12, align: "right", format: "#,##0.00" }
+    - { field: "remark",     header: "备注",         width: 30, align: "left" }
+    - { field: "file_names", header: "发票文件名",    width: 42, align: "left" }
+    - { field: "file_count", header: "发票文件数",    width: 10, align: "center" }
+
+# ---- Sheet 2「逐张明细」----
+sheet_detail:
+  title: "逐张明细"
+  columns:
+    - { field: "index",        header: "序号",       width: 6,  align: "center" }
+    - { field: "cat_no",       header: "品类序号",    width: 8,  align: "center" }
+    - { field: "category",     header: "物品名称",    width: 12, align: "left" }
+    - { field: "purpose",      header: "用途",        width: 20, align: "left" }
+    - { field: "invoice_no",   header: "发票号码",    width: 22, align: "center" }
+    - { field: "invoice_date", header: "开票日期",    width: 12, align: "center" }
+    - { field: "seller",       header: "销售方",      width: 28, align: "left" }
+    - { field: "item_name",    header: "项目名称",    width: 24, align: "left" }
+    - { field: "quantity",     header: "数量",        width: 7,  align: "center" }
+    - { field: "unit_price",   header: "单价",        width: 10, align: "right", format: "#,##0.00" }
+    - { field: "amount_pretax",header: "金额（税前）", width: 12, align: "right", format: "#,##0.00" }
+    - { field: "tax",          header: "税额",        width: 10, align: "right", format: "#,##0.00" }
+    - { field: "total",        header: "价税合计",    width: 12, align: "right", format: "#,##0.00" }
+    - { field: "issuer",       header: "开票人",      width: 10, align: "center" }
+    - { field: "remark",       header: "备注",        width: 30, align: "left" }
+    - { field: "new_name",     header: "新文件名",    width: 38, align: "left" }
+    - { field: "verify_link",  header: "查验",        width: 10, align: "center" }
+
+# ---- Sheet 3「按品类汇总」----
+sheet_summary:
+  title: "按品类汇总"
+  columns:
+    - { field: "cat_no",        header: "品类序号",        width: 8,  align: "center" }
+    - { field: "category",      header: "物品名称",        width: 12, align: "left" }
+    - { field: "count",         header: "发票张数",        width: 8,  align: "center" }
+    - { field: "total_qty",     header: "数量合计",        width: 8,  align: "center" }
+    - { field: "total_pretax",  header: "金额合计（税前）", width: 14, align: "right", format: "#,##0.00" }
+    - { field: "total_tax",     header: "税额合计",        width: 10, align: "right", format: "#,##0.00" }
+    - { field: "total_amount",  header: "价税合计",        width: 12, align: "right", format: "#,##0.00" }
+    - { field: "invoice_nos",   header: "发票号码",        width: 26, align: "left" }
+    - { field: "remarks",       header: "备注（逐张）",    width: 40, align: "left" }

@@ -1,0 +1,19 @@
+# 数电普票/数电专票/传统增值税电子普票/专票 提取模板
+# issuer_keywords 全部命中时优先使用本模板；否则回退到 config_fixed.yaml 的 extraction_patterns
+name: 数电普票
+issuer_keywords: ["发票号码", "开票日期", "价税合计"]
+priority: 10
+fields:
+  invoice_no:
+    regex: '发\s*票\s*号\s*码\s*[：:]?\s*(\d{16,24})'
+  invoice_date:
+    regex: '开\s*票\s*日\s*期\s*[：:]?\s*(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日'
+    groups: [year, month, day]
+  seller:
+    regex: '销(?:\s*售\s*方)?\s*名\s*称\s*[：:]?\s*(.+?公司)'
+    post_process: clean_seller_name
+  total:
+    regex: '（\s*小\s*写\s*）\s*[¥￥]\s*([\d.]+)'
+    fallback_regex: '[¥￥]\s*(\d+\.\d{2})'
+  issuer:
+    regex: '开\s*票\s*人\s*[：:]?\s*(\S+)'

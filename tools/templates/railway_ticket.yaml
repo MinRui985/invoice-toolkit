@@ -1,0 +1,20 @@
+# 铁路电子客票提取模板
+# 当 PDF 文本包含 issuer_keywords 时优先使用本模板
+name: 铁路电子客票
+issuer_keywords: ["中国铁路", "电子客票", "乘车日期"]
+priority: 20
+fields:
+  invoice_no:
+    regex: '发\s*票\s*号\s*码\s*[：:]?\s*(\d{16,24})'
+  invoice_date:
+    regex: '开\s*票\s*日\s*期\s*[：:]?\s*(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日'
+    groups: [year, month, day]
+  total:
+    # 二等座/一等座/商务座等席别后的金额；失败则回退到小写金额
+    regex: '(?:二等座|一等座|商务座|特等座|硬卧|软卧|硬座|无座|一等|二等)\s*[¥￥]\s*(\d+\.\d{2})'
+    fallback_regex: '[¥￥]\s*(\d+\.\d{2})'
+  route:
+    regex: '(\S+)\s+[GDCKZ]\d+\s+(\S+)\s+站\s+站'
+    format: "{g1}→{g2}"
+  passenger:
+    regex: '\d{4}\*{4}\d{4}\s+(\S{2,4})'
